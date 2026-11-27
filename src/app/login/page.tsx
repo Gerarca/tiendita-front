@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
+import { BotonVerClave } from '@/components/BotonVerClave';
 import { ErrorApi } from '@/lib/api';
 import { useSesion } from '@/lib/sesion';
 
@@ -10,6 +11,7 @@ export default function PaginaLogin() {
   const router = useRouter();
   const [nombre, setNombre] = useState('');
   const [password, setPassword] = useState('');
+  const [verClave, setVerClave] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -54,15 +56,18 @@ export default function PaginaLogin() {
         <label className="block text-sm font-semibold text-cafe-oscuro" htmlFor="password">
           Contraseña
         </label>
-        <input
-          id="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded border border-cafe/50 px-3 py-2 focus:border-cafe"
-        />
+        <div className="relative mt-1">
+          <input
+            id="password"
+            type={verClave ? 'text' : 'password'}
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full rounded border border-cafe/50 py-2 pl-3 pr-11 focus:border-cafe"
+          />
+          <BotonVerClave visible={verClave} alCambiar={() => setVerClave((v) => !v)} />
+        </div>
 
         {error && (
           <p role="alert" className="mt-4 text-sm text-ladrillo">
