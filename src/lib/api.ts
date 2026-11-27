@@ -2,7 +2,14 @@
  * Cliente de la API. Agrega el token, convierte errores de Nest en mensajes
  * legibles y avisa cuando la sesión venció.
  */
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
+/**
+ * Dónde está la API.
+ * - Producción (npm run build): el mismo backend sirve el frontend, así que la API
+ *   está siempre en el mismo servidor (/api). No depende de ningún archivo .env,
+ *   para que una dirección de desarrollo no quede grabada por error.
+ * - Desarrollo (npm run dev): el frontend corre en otro puerto y usa NEXT_PUBLIC_API_URL.
+ */
+export const API_URL = process.env.NODE_ENV === 'production' ? '' : (process.env.NEXT_PUBLIC_API_URL ?? '');
 
 const CLAVE_TOKEN = 'tienda.token';
 
